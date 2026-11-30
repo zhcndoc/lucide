@@ -4,7 +4,10 @@ import { data } from './HomeHeroInfoBefore.data';
 </script>
 
 <template>
-  <div class="info">
+  <div
+    v-if="data.version"
+    class="info"
+  >
     <Badge :href="`https://github.com/lucide-icons/lucide/releases/tag/${data.version}`">
       v{{ data.version }}
     </Badge>
@@ -19,7 +22,7 @@ import { data } from './HomeHeroInfoBefore.data';
   justify-content: center;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 60rem) {
   .info {
     justify-content: flex-start;
   }

@@ -8,20 +8,10 @@ import Sandpack from '~/.vitepress/theme/components/editors/Sandpack.vue'
 
 了解如何在项目中使用 Lucide 图标的 SVG 精灵，包括基本用法和内联选项。
 
-:::warning 不建议用于高流量的生产环境
-SVG 精灵包含所有图标，这可能会显著增加您的应用包大小和加载时间。对于生产环境，我们建议使用支持 tree-shaking 的打包器，仅包含您实际使用的图标。考虑使用其中一个特定框架的 [包](../../packages.md)。
-:::
-
-SVG 精灵可以作为单独的图片加载，也可以与 `<use>` 元素一起内联使用。
+SVG 精灵以内联方式使用，将它放入页面后通过 `<use>` 元素引用图标。
 您可能还需要一个额外的 SVG 加载器来处理项目中的 node_modules 导入。查看我们的 [codesandbox 示例](https://codesandbox.io/s/using-the-svg-sprite-lz1kk) 以获取工作示例。
 
-## 基本精灵用法
-
-SVG 精灵可以直接在 img 标签中导入，并使用 <br>`#{icon-name}` 语法选择图标：
-
-```html
-<img src="lucide-static/sprite.svg#house" />
-```
+要使用精灵，请将它内联并通过 `<use>` 引用图标，如下所示。
 
 ## 内联用法
 
@@ -104,5 +94,4 @@ import sprite from "lucide-static/sprite.svg";
 
 document.getElementById('sprite').innerHTML = sprite;
 ```
-
 :::

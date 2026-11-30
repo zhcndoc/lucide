@@ -14,6 +14,8 @@ import { resourcesSidebar } from '../../.vitepress/sidebar/resources.ts';
 
 本指南介绍如何为 Lucide 设计和准备图标
 
+如果要设计新图标或对现有图标进行大幅改版，请先查阅[图标收录标准](./eligibility)，了解内容限制和贡献要求。
+
 ## 本指南涵盖的内容
 
 <OverviewLinkGrid>

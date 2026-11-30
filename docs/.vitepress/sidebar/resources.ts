@@ -14,10 +14,6 @@ export const resourcesSidebar = [
         text: '行为准则',
         link: '/code-of-conduct',
       },
-      {
-        text: '品牌标志声明',
-        link: '/brand-logo-statement',
-      },
     ],
   },
   {
@@ -54,6 +50,17 @@ export const resourcesSidebar = [
       {
         text: '开始贡献',
         link: '/contribute/icons/',
+      },
+      {
+        text: '图标收录标准',
+        link: '/contribute/icons/eligibility',
+        desc: '开始设计前，先了解哪些图标概念适合 Lucide。',
+        items: [
+          {
+            text: '品牌标志声明',
+            link: '/brand-logo-statement',
+          },
+        ],
       },
       {
         text: '设计语言',

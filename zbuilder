@@ -11,10 +11,20 @@ COPY . .
 
 RUN pnpm install --frozen-lockfile --filter @lucide/docs...
 
-RUN pnpm --filter @lucide/docs run docs:build
+RUN NODE_OPTIONS=--max-old-space-size=4096 MALLOC_ARENA_MAX=2 \
+    pnpm --filter @lucide/docs run docs:build
 
+# Nitro serves directory indexes, so add index files for VitePress clean URLs.
 RUN mkdir -p docs/.vitepress/public \
     && cp -r docs/.vercel/output/static/. docs/.vitepress/public/ \
+    && find docs/.vitepress/public -type f -name '*.html' ! -name index.html ! -name 404.html \
+        -exec sh -ec 'for page in "$@"; do \
+            route="${page%.html}"; \
+            mkdir -p "$route"; \
+            if [ ! -e "$route/index.html" ]; then \
+                ln "$page" "$route/index.html"; \
+            fi; \
+        done' sh {} + \
     && pnpm --filter @lucide/docs run build:api
 
 FROM node:24-bookworm-slim

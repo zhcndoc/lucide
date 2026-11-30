@@ -1,15 +1,15 @@
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, UserConfig } from 'vitepress';
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons';
-import sidebar from './sidebar';
-import snackPlayer from './markdown/snackPlayer';
-import sandpackPlugin from './markdown/sandpack';
-import examplePlugin from './markdown/example';
+import sidebar from './sidebar/index.ts';
+import snackPlayer from './markdown/snackPlayer.ts';
+import sandpackPlugin from './markdown/sandpack.ts';
+import examplePlugin from './markdown/example.ts';
 import { readFile } from 'node:fs/promises';
-import { resourcesSidebar } from './sidebar/resources';
+import { resourcesSidebar } from './sidebar/resources.ts';
 import llmstxt from 'vitepress-plugin-llms';
-import { transformPageData } from './transformPageData';
-import getHeadConfig from './getHeadConfig';
+import { transformPageData } from './transformPageData.ts';
+import getHeadConfig from './getHeadConfig.ts';
 
 const defaultSandpackCSS = await readFile(
   fileURLToPath(new URL('./theme/sandpack-default.css', import.meta.url)),
@@ -32,6 +32,7 @@ export default defineConfig({
   description,
   cleanUrls: true,
   outDir: '.vercel/output/static',
+  buildConcurrency: process.env.NITRO_PRESET === 'node-server' ? 8 : undefined,
   srcExclude: ['**/README.md'],
   markdown: {
     config(md) {
@@ -49,14 +50,14 @@ export default defineConfig({
     },
   },
   vite: {
+    server: {
+      // The waitlist forms POST same-origin, and the API dev server has CORS turned off.
+      proxy: {
+        '/api/waitlist': 'http://localhost:3000',
+      },
+    },
     resolve: {
       alias: [
-        {
-          find: /^.*\/VPIconAlignLeft\.vue$/,
-          replacement: fileURLToPath(
-            new URL('./theme/components/overrides/VPIconAlignLeft.vue', import.meta.url),
-          ),
-        },
         {
           find: /^.*\/VPFooter\.vue$/,
           replacement: fileURLToPath(
@@ -90,6 +91,8 @@ export default defineConfig({
           'packages.md',
           'showcase.md',
           'sponsor.md',
+          'mcp.md',
+          'waitlist/confirmed.md',
           'brand-logo-statement.md',
           'icons/**', // Not working, need investigation
         ],
@@ -119,6 +122,7 @@ export default defineConfig({
       },
       { text: '软件包', link: '/packages' },
       { text: '展示', link: '/showcase' },
+      { text: 'MCP <span class="nav-badge">即将推出</span>', link: '/mcp' },
       { text: '商品', link: 'https://merch.lucide.dev/' },
       {
         text: '简中文档',
@@ -214,5 +218,6 @@ export default defineConfig({
   },
   sitemap: {
     hostname: 'https://lucide.zhcndoc.com',
+    transformItems: (items) => items.filter(({ url }) => !url.startsWith('waitlist/')),
   },
 });

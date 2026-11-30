@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue';
-import { useData } from 'vitepress';
-import VPLink from 'vitepress/dist/client/theme-default/components/VPLink.vue';
-import { isActive } from 'vitepress/dist/client/shared.js';
-import { useActiveAnchor } from '../../composables/useActiveAnchor';
-import { data } from './CategoryList.data';
-import CategoryListItem from './CategoryListItem.vue';
-import SidebarTitle from './SidebarTitle.vue';
-import { useCategoryViewSync } from '../../composables/useCategoryView';
+import { ref, computed, watch, onBeforeUnmount } from 'vue'
+import { useData } from 'vitepress'
+import VPLink from 'vitepress/dist/client/theme-default/components/VPLink.vue'
+import { isActive } from 'vitepress/dist/client/shared.js'
+import { useActiveAnchor } from '../../composables/useActiveAnchor'
+import { data } from './CategoryList.data'
+import CategoryListItem from './CategoryListItem.vue'
+import SidebarTitle from './SidebarTitle.vue'
+import { useCategoryViewSync } from '../../composables/useCategoryView'
 
 const { page } = useData();
 const { categoryCounts, selectedCategory } = useCategoryViewSync();
@@ -17,11 +17,11 @@ function onCategoriesClick() {
 }
 
 const categoriesIsActive = computed(() => {
-  return isActive(page.value.relativePath, '/icons/categories');
+  return isActive(page.value.relativePath, '', '/icons/categories');
 });
 
 const overviewIsActive = computed(() => {
-  return isActive(page.value.relativePath, '/icons/');
+  return isActive(page.value.relativePath, '', '/icons/');
 });
 
 const headers = computed(() => {
@@ -43,11 +43,16 @@ const marker = ref();
 
 const { setActiveLinkDebounced } = useActiveAnchor(container, marker);
 
+let activeLinkTimeout: ReturnType<typeof setTimeout> | undefined
+
 watch(headers, () => {
-  setTimeout(() => {
-    setActiveLinkDebounced();
-  }, 200);
-});
+  clearTimeout(activeLinkTimeout)
+  activeLinkTimeout = setTimeout(() => {
+    setActiveLinkDebounced()
+  }, 200)
+})
+
+onBeforeUnmount(() => clearTimeout(activeLinkTimeout))
 </script>
 
 <template>
