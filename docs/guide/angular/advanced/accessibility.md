@@ -23,12 +23,16 @@ Lucide 图标默认带有 `aria-hidden="true"`。在几乎所有情况下，这�
 
 ## 使图标具备无障碍性
 
-要将图标暴露给辅助技术，请通过绑定图标组件的 `title` 输入来提供一个无障碍名称。
+要让辅助技术识别图标，请绑定图标组件的 `title` 输入属性，或在组件上设置 `aria-label` 属性，为图标提供无障碍名称。
 
-这将移除 `aria-hidden` 属性并使图标对屏幕阅读器可见。
+设置 `title` 输入属性、任意 `aria-*` 属性或 `role` 属性后，屏幕阅读器就能识别该图标。
 
 ```angular-html
 <svg lucideHouse title="这是我的房子" />
+
+<!-- or -->
+
+<svg lucideHouse aria-label="This is my house" />
 ```
 
 选择一个能清楚描述图标含义或其在你应用程序上下文中所代表操作的标签。

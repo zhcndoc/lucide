@@ -22,13 +22,13 @@ Lucide 图标默认带有 `aria-hidden="true"`。在几乎所有情况下，这�
 
 ## 使图标具有无障碍性
 
-要将图标暴露给辅助技术，请通过传递 `title` 元素作为子元素或将 `aria-label` 属性传递给图标组件来提供可访问名称。
+要让辅助技术识别图标，请向图标组件传入 `aria-label` 属性，或者将 `title` 元素作为子元素传入并通过 `role="img"` 和 `aria-labelledby` 引用它，为图标提供无障碍名称。
 
-这会移除 `aria-hidden` 属性，并使图标对屏幕阅读器可见。
+传入 `aria-*`、`role` 或 `title` 属性会移除 `aria-hidden` 属性，使屏幕阅读器能够识别图标。仅添加 `title` 子元素无法达到这个效果，缺少上述属性时，图标依然会被隐藏。
 
 ```tsx
-<House>
-  <title>This is my house</title>
+<House role="img" aria-labelledby="house-title">
+  <title id="house-title">This is my house</title>
 </House>
 
 // 或

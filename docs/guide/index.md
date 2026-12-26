@@ -1,13 +1,13 @@
 ---
 title: 介绍
-description: Lucide 简介，这是一个开源图标库，为数字和非数字项目提供 1600+ 矢量 (svg) 文件用于显示图标和符号。
+description: Lucide 简介，这是一个开源图标库，为数字和非数字项目提供 2000+ 矢量 (svg) 文件用于显示图标和符号。
 nextPage:
   - installation
 ---
 
 # 介绍
 
-Lucide 是一个开源图标库，为数字和非数字项目提供 1600+ 矢量 (svg) 文件，用于显示图标和符号。该库旨在通过提供几个 [官方包](/packages) 使设计师和开发人员更容易将图标纳入他们的项目中。
+Lucide 是一个开源图标库，为数字和非数字项目提供 2000+ 矢量 (svg) 文件，用于显示图标和符号。该库旨在通过提供几个 [官方包](/packages) 使设计师和开发人员更容易将图标纳入他们的项目中。
 
 ## 可用图标
 
@@ -29,7 +29,7 @@ Lucide 包含具有不同变体和状态的图标，允许用户选择最适合�
 
 ## 官方包
 
-Lucide 的官方包旨在适配不同平台，让用户更容易将图标集成到他们的项目中。这些包适用于多种技术，包括 [Web（原生）](./lucide/index.md)、[React](./react/index.md)、[React Native](./react-native/index.md)、[Vue](./vue/index.md)、[Svelte](./svelte/index.md)、[Preact](./preact/index.md)、[Solid](./solid/index.md)、[Angular](./angular/index.md)、[Astro](./astro/index.md) 和 [静态](./static/index.md)。
+Lucide 的官方包旨在适配不同平台，让用户更容易将图标集成到他们的项目中。这些包适用于多种技术，包括 [Web（原生）](./lucide/index.md)、[React](./react/index.md)、[React Native](./react-native/index.md)、[Vue](./vue/index.md)、[Svelte](./svelte/index.md)、[Preact](./preact/index.md)、[Solid](./solid/index.md)、[Angular](./angular/index.md)、[Astro](./astro/index.md)、[Hono](./hono/index.md) 和 [静态](./static/index.md)。
 
 ## 社区
 

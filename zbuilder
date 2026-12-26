@@ -11,6 +11,11 @@ COPY . .
 
 RUN pnpm install --frozen-lockfile --filter @lucide/docs...
 
+# Sharp renders Chinese guide titles and descriptions into social images.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends fonts-wqy-zenhei \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN NODE_OPTIONS=--max-old-space-size=4096 MALLOC_ARENA_MAX=2 \
     pnpm --filter @lucide/docs run docs:build
 

@@ -248,6 +248,36 @@ deno add @lucide/astro
 
 更多详情，请参阅 [文档](./astro/index.md)。
 
+## Hono
+
+使用 Hono JSX 为 Hono 应用程序提供的 Lucide 图标库实现。
+
+::: code-group
+
+```sh [pnpm]
+pnpm add @lucide/hono
+```
+
+```sh [yarn]
+yarn add @lucide/hono
+```
+
+```sh [npm]
+npm install @lucide/hono
+```
+
+```sh [bun]
+bun add @lucide/hono
+```
+
+```sh [deno]
+deno add @lucide/hono
+```
+
+:::
+
+有关更多详情，请参阅[文档](./hono/index.md)。
+
 ## 静态用法
 
 Lucide 图标库的实现，适用于多种用法，例如：SVG 文件图标、SVG 精灵图、图标字体以及在 Common JS 模块中导出的静态 SVG 字符串（适用于 NodeJS）。

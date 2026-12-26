@@ -61,19 +61,34 @@ SVG 文件只能包含简单的路径和形状元素。这些元素只能使用�
 提交 SVG 更改之前，请格式化并验证图标文件：
 
 ```sh
-pnpm run lint:icons
+pnpm run format:icons
 ```
 
 你可以使用 Prettier 自动格式化 SVG 文件：
 
 ```sh
-pnpm run lint:icons-fix
+pnpm run format:icons:fix
+```
+
+要检查 SVG 文件是否只包含允许使用的元素和属性，以及路径和数值是否已经优化，请运行：
+
+```sh
+pnpm run lint:svg:icons
+```
+
+你可以自动修复尚未优化的值，既可以针对单个图标，也可以一次处理所有图标：
+
+```sh
+pnpm exec eslint --fix icons/my-icon.svg
+pnpm run optimize
 ```
 
 要同时检查图标名称、类别、元数据和 SVG 结构，请运行：
 
 ```sh
-pnpm run lint:icons:all
+pnpm run format:icons
+pnpm run lint:svg:icons
+pnpm run lint:json:icons
 ```
 
 ## 检查清单
@@ -87,5 +102,6 @@ pnpm run lint:icons:all
 - SVG 仅使用允许的元素和属性。
 - SVG 不使用变换、滤镜、填充、显式描边或 `<use>`。
 - 图标具有匹配的 JSON 元数据文件。
-- `pnpm run lint:icons` 已通过。
+- `pnpm run format:icons` 检查通过。
+- `pnpm run lint:svg:icons` 检查通过。
 - `pnpm run lint:json:icons` 已通过。

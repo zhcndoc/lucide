@@ -6,16 +6,31 @@ import sharp from 'sharp';
 
 const generalSVGTemplate = fs.readFile(join(cwd(), '.vitepress/lib/guideOGTemplate.svg'), 'utf-8');
 
+const words = new Intl.Segmenter('zh-CN', { granularity: 'word' });
+
+function wrapDescription(description: string) {
+  const lines = [''];
+  // Allow roughly 30 full-width characters at 32px before the right-hand fade.
+  const width = (text: string) => text.replace(/[^\x00-\x7F]/gu, '  ').length;
+  for (const { segment } of words.segment(description)) {
+    const last = lines.length - 1;
+    if (width(lines[last] + segment) > 56 && !/^[，。？！、：；）]/u.test(segment)) {
+      lines.push(segment.trimStart());
+    } else {
+      lines[last] += segment;
+    }
+  }
+  return lines.map((line) =>
+    line.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+  );
+}
+
 export async function createGeneralOGImage({ title, description, relativePath }: PageData) {
   const fileName = relativePath.replace(/\.md$/, '.png').replace(/\//g, '-');
 
   const path = join(cwd(), 'public/og', fileName);
 
-  let desc = description.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  if (!desc) {
-    desc = '';
-  }
-  const lines = desc.replace(/(?![^\n]{1,64}$)([^\n]{1,64})\s/g, '$1\n').split('\n');
+  const lines = wrapDescription(description);
   const data = {
     title: title,
     line1: lines[0] || '',
@@ -57,7 +72,7 @@ export async function createIconOGImage(iconName: string, tags: string[]) {
 
   const data = {
     name: iconName,
-    tags: tags.join(' • ').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/&/g, '&amp;'),
+    tags: tags.join(' • ').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
     iconSVG,
   };
 

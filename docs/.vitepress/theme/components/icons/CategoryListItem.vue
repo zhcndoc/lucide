@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { useCategoryView } from '../../composables/useCategoryView';
+import useIconDrawer from '../../composables/useIconDrawer';
+import { SELECTED_PARAM, toHref } from '../../utils/iconDrawerUrl';
 import { translateCategoryTitle } from '../../utils/translateCategoryTitle';
 
 interface Header {
@@ -22,17 +24,20 @@ defineProps<{
 }>();
 
 const { selectedCategory } = useCategoryView();
+const { activeIconName } = useIconDrawer();
 
 function onClick(categoryName: string) {
   selectedCategory.value = categoryName;
+  activeIconName.value = null;
 
   const heading = document.querySelector<HTMLAnchorElement>(categoryName);
   heading?.focus();
 
   const url = new URL(window.location.href);
   url.pathname = '/icons/categories';
+  url.searchParams.delete(SELECTED_PARAM);
   url.hash = categoryName;
-  window.history.pushState({}, '', url);
+  window.history.pushState({}, '', toHref(url));
 }
 </script>
 
